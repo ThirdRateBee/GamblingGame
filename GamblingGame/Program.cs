@@ -1,12 +1,14 @@
-﻿using System;
-using System.Security.Cryptography.X509Certificates;
+﻿
+Player Player1 = new();
+People Everybody = new();
+Family Mother = new();
 
-Player test = new();
+Player1.bloodAmount = 100;
 
 bool Love = true;
 
-test.Stats();
-while (Love)
+Player1.Stats();
+while (Player1.bloodAmount != 0)
 {
     if (Console.KeyAvailable)
     {
@@ -14,16 +16,20 @@ while (Love)
 
         if (input == "pay")
         {
-            test.PayDebt();
+            Player1.PayDebt();
         }
         else if (input == "i")
         {
-            test.Stats();
+            Player1.Stats();
+        }
+        else if (input == "beg")
+        {
+            Player1.Beg(Mother);
         }
         else if (input == "sell")
         {
-            test.SellBody();
-            test.Stats();
+            Player1.SellBody();
+            Player1.Stats();
         }
         else if (input == "x")
         {
@@ -32,6 +38,8 @@ while (Love)
     }
     Thread.Sleep(100);
 }
+
+Player1.Dead();
 
 Console.ReadLine();
 

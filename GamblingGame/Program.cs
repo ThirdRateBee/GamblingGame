@@ -2,10 +2,10 @@
 Player Player1 = new();
 People Everybody = new();
 Family Mother = new();
+Games WhichGame = new();
+
 
 Player1.bloodAmount = 100;
-
-bool Love = true;
 
 Player1.Stats();
 while (Player1.bloodAmount != 0)
@@ -24,6 +24,7 @@ while (Player1.bloodAmount != 0)
         }
         else if (input == "beg")
         {
+            Player1.ChoosePerson();
             Player1.Beg(Mother);
         }
         else if (input == "sell")
@@ -31,9 +32,9 @@ while (Player1.bloodAmount != 0)
             Player1.SellBody();
             Player1.Stats();
         }
-        else if (input == "x")
+        else if (input == "gamble")
         {
-            Love = false;
+            WhichGame.BlackJack(Player1);
         }
     }
     Thread.Sleep(100);

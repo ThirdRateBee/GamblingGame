@@ -4,7 +4,8 @@ class Player
     public int money = 100;
     protected int debt = 1000000;
     protected int blood = 100;
-    private string Choice;
+    private string stringChoice;
+    public int intChoise;
     bool I;
     public int bloodAmount
     {
@@ -25,8 +26,11 @@ class Player
             }
         }
     }
-    // public List<Family> FamilyMembers = new List<Family>();
-    // public Family Mother = new();
+    public List<People> Everybody = new List<People>();
+    public People Mother = new People { name = "Mother", savings = 100000, favorability = 80 };
+    public People Father = new People { name = "Father", savings = 100000, favorability = 80 };
+    public People Brother = new People { name = "Brother", savings = 10000, favorability = 65 };
+    public People Sister = new People { name = "Sister", savings = 10000, favorability = 65 };
 
     // This is where i create all the body parts you are able to sell
     public List<BodyPart> Body = new List<BodyPart>();
@@ -52,6 +56,11 @@ class Player
 
         Body.Add(RightFoot);
         Body.Add(leftFoot);
+
+        Everybody.Add(Father);
+        Everybody.Add(Mother);
+        Everybody.Add(Brother);
+        Everybody.Add(Sister);
     }
     public void Stats()
     {
@@ -68,26 +77,27 @@ class Player
     public void PayDebt()
     //Pays of the debt the player has based on the amount of money they choose to pay with.
     {
-        int amount = -1;
+        intChoise = -1;
         Console.WriteLine("How much do you want to pay of?");
 
-        while (amount < 0 || amount > money)
+        TryParse();
+        while (intChoise < 0 || intChoise > money)
         {
-            Choice = Console.ReadLine().ToLower();
-            I = int.TryParse(Choice, out amount);
-            if (amount < 0 || amount > money)
+            stringChoice = Console.ReadLine().ToLower();
+            I = int.TryParse(stringChoice, out intChoise);
+            if (intChoise < 0 || intChoise > money)
             {
                 Console.WriteLine("I didnt work!");
             }
         }
-        money -= amount;
-        debt -= amount;
+        money -= intChoise;
+        debt -= intChoise;
         Console.WriteLine(debt);
 
     }
     public void SellBody()
     {
-        int sellChoice = -1;
+        intChoise = -1;
         if (Body.Count < 1)
         {
             Console.WriteLine("You dont have any limbs left too sell!");
@@ -97,46 +107,64 @@ class Player
             Console.WriteLine("Which body part do you want to sell?");
             for (int i = 0; i < Body.Count; i++)
             {
-                Console.WriteLine($"{i + 1}. {Body[i].name} (Value: {Body[i].value}$, Blood Cost: {Body[i].bloodLoss}%)");
+                Console.WriteLine($"{i + 1}. {Body[i].name} (Value: ${Body[i].value}, Blood Cost: {Body[i].bloodLoss}%)");
             }
-            while (sellChoice < 1 || sellChoice > Body.Count)
+            while (intChoise < 1 || intChoise > Body.Count)
             {
-                if (!int.TryParse(Console.ReadLine(), out sellChoice) || sellChoice > 0)
+                if (!int.TryParse(Console.ReadLine(), out intChoise) || intChoise > 0)
                 {
                     Console.WriteLine("Sold!");
                 }
             }
-            BodyPart selectedPart = Body[sellChoice - 1];
-            Body.RemoveAt(sellChoice - 1);
+            BodyPart selectedPart = Body[intChoise - 1];
+            Body.RemoveAt(intChoise - 1);
             money += selectedPart.value;
             bloodAmount -= selectedPart.bloodLoss;
         }
 
     }
+    public void ChoosePerson()
+    {
+        int Test = -1;
+        if (Test == -1)
+        {
+            Console.WriteLine("Who do you want to beg?");
+            for (int i = 0; i < Everybody.Count; i++)
+            {
+                Console.WriteLine($"{i + 1}. {Everybody[i].name} (Money: ${Everybody[i].savings}) favorability: {Everybody[i].favorability}%");
+            }
+        }
+    }
     public void Beg(People person)
     {
-        int begAmount = -1;
+        intChoise = -1;
+
+        TryParse();
         Console.WriteLine("How much do you want to ask for?");
-        while (begAmount < 0 || begAmount > person.savings)
+        while (intChoise < 0 || intChoise > person.savings)
         {
-            Choice = Console.ReadLine().ToLower();
-            I = int.TryParse(Choice, out begAmount);
-            if (begAmount < person.savings && begAmount >= 0)
+            stringChoice = Console.ReadLine().ToLower();
+            I = int.TryParse(stringChoice, out intChoise);
+            if (this.intChoise < person.savings && this.intChoise >= 0)
             {
-                money += begAmount;
-                person.savings -= begAmount;
-                Console.WriteLine($"She gave you ${begAmount}!");
+                money += intChoise;
+                person.savings -= intChoise;
+                Console.WriteLine($"She gave you ${intChoise}!");
             }
-            else if (begAmount < 0)
+            else if (this.intChoise < 0)
             {
                 Console.WriteLine("I didnt work!");
             }
-            else if (person.savings < begAmount)
+            else if (person.savings < this.intChoise)
             {
                 Console.WriteLine("They don't have that much money!");
             }
         }
-        
+
+    }
+    public void TryParse()
+    {
+        stringChoice = Console.ReadLine();
+        int.TryParse(stringChoice, out intChoise);
     }
 }
-
